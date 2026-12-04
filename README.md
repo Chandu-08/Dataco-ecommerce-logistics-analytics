@@ -23,6 +23,8 @@ Financial status policy is a transparent **reporting assumption**, not proof of 
 
 ## Reproduce
 
+**Public proof:** Run [`python demo/verify.py`](demo/README.md) on the invented six-row fixture and `python demo/audit_public.py` to check tracked aggregate CSV headers. The [demo guide](demo/README.md) lists expected outputs, scope of the CI check and the exact redacted evidence needed to substantiate a future SQL Server and Power BI run. The fixture's figures are separate from the observed DataCo results above.
+
 1. Install Python 3.10+ and `pip install -r requirements.txt`; install `pyodbc` and a compatible Microsoft SQL Server ODBC driver. Install or connect to SQL Server and open SSMS.
 2. Put the three uploaded CSVs (`DataCoSupplyChainDataset.csv`, `DescriptionDataCoSupplyChain.csv`, `tokenized_access_logs.csv`) in `data/raw/`. Keep raw files private.
 3. In SSMS run `sql/01_database_setup.sql`. Set the local `DATACO_ODBC_CONNECTION` environment variable. Import orders with `python python/import_raw_sql_server.py --dataset orders`, and logs with `python python/import_raw_sql_server.py --dataset logs`. In SSMS run `sql/02_data_cleaning.sql`, `sql/03_dimensional_model.sql`, and `sql/08_clickstream.sql`.

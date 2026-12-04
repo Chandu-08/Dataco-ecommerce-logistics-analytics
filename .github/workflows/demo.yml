@@ -1,0 +1,22 @@
+name: Synthetic demo validation
+on:
+  push:
+    paths:
+      - 'demo/**'
+      - 'python/build.py'
+      - 'requirements.txt'
+      - '.github/workflows/demo.yml'
+  pull_request:
+  workflow_dispatch:
+jobs:
+  synthetic-fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install 'pandas>=2.2,<3' 'numpy>=2.0,<3'
+      - run: python demo/verify.py
+      - run: python demo/audit_public.py
