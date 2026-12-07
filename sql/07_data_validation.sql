@@ -3,7 +3,7 @@ GO
 SELECT 'items' metric, COUNT(*) value FROM analytics.fact_order_items
 UNION ALL SELECT 'orders', COUNT(*) FROM analytics.fact_orders
 UNION ALL SELECT 'customers_rfm', COUNT(*) FROM analytics.customer_rfm;
-SELECT SUM(CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END) AS unmatched_order_lines
+SELECT COUNT_BIG(*) AS unmatched_order_lines
 FROM analytics.fact_order_items i LEFT JOIN analytics.fact_orders o ON o.order_id=i.order_id
 WHERE o.order_id IS NULL;
 SELECT (SELECT SUM(net_sales) FROM analytics.vw_finished_items) AS item_sales,

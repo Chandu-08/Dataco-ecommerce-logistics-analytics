@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "python"))
 from build import clean, segment, summary  # noqa: E402
 
 
-def main():
+def verify_fixture():
     source = Path(__file__).with_name("synthetic_orders.csv")
     items, orders, checks = clean(source)
     rfm, cohort = segment(orders)
@@ -43,8 +43,8 @@ def main():
     assert sum(orders.item_count) == len(items)
     assert orders.net_sales.sum() == items.net_sales.sum() == 490
     assert len(cohort) > 0 and len(rfm) == 3
-    print(json.dumps({"fixture": "synthetic", "status": "PASS", "checks": expected, "kpis": expected_kpis}, indent=2))
+    return {"fixture": "synthetic", "status": "PASS", "checks": expected, "kpis": expected_kpis}
 
 
 if __name__ == "__main__":
-    main()
+    print(json.dumps(verify_fixture(), indent=2))
